@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Art Editor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🎨 Pixel Art Editor</h1>
+    </header>
+
+    <main>
+        <section class="toolbar">
+
+            <button id="pencil">✏️ Lápis</button>
+            <button id="eraser">🧽 Borracha</button>
+            <button id="eyedropper">💧 Conta-gotas</button>
+
+            <label>
+                🎨 Cor:
+                <input type="color" id="color" value="#000000">
+            </label>
+
+            <label>
+                📐 Tamanho:
+                <select id="size">
+                    <option value="16">16 × 16</option>
+                    <option value="32" selected>32 × 32</option>
+                    <option value="64">64 × 64</option>
+                </select>
+            </label>
+
+            <button id="clear">🗑️ Limpar</button>
+            <button id="download">📥 Baixar PNG</button>
+
+        </section>
+
+        <section class="editor">
+            <canvas id="canvas"></canvas>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
