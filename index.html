@@ -9,42 +9,85 @@
 
 <body>
 
-    <header>
-        <h1>🎨 Pixel Art Editor</h1>
-    </header>
+<header>
+    <h1>🎨 Pixel Art Editor</h1>
+</header>
 
-    <main>
-        <section class="toolbar">
+<main>
 
-            <button id="pencil">✏️ Lápis</button>
-            <button id="eraser">🧽 Borracha</button>
-            <button id="eyedropper">💧 Conta-gotas</button>
+    <section class="toolbar">
+
+        <button id="pencil">✏️ Lápis</button>
+        <button id="eraser">🧽 Borracha</button>
+        <button id="eyedropper">💧 Conta-gotas</button>
+
+        <label>
+            🎨 Cor:
+            <input type="color" id="color" value="#000000">
+        </label>
+
+        <label>
+            📐 Tamanho:
+            <select id="size">
+                <option value="16">16 × 16</option>
+                <option value="32" selected>32 × 32</option>
+                <option value="64">64 × 64</option>
+            </select>
+        </label>
+
+        <button id="clear">🗑️ Limpar</button>
+        <button id="download">📥 Baixar PNG</button>
+
+    </section>
+
+    <section class="editor">
+        <canvas id="canvas"></canvas>
+    </section>
+
+    <!-- ANIMAÇÃO -->
+    <section class="animation">
+
+        <div class="animation-controls">
+
+            <button id="addFrame">➕ Adicionar Frame</button>
+            <button id="duplicateFrame">📋 Duplicar</button>
+            <button id="deleteFrame">❌ Excluir</button>
+
+            <button id="previousFrame">◀️</button>
+            <button id="nextFrame">▶️</button>
+
+            <button id="play">▶️ Reproduzir</button>
+            <button id="stop">⏹️ Parar</button>
 
             <label>
-                🎨 Cor:
-                <input type="color" id="color" value="#000000">
+                FPS:
+                <input
+                    type="number"
+                    id="fps"
+                    min="1"
+                    max="60"
+                    value="12"
+                >
             </label>
 
             <label>
-                📐 Tamanho:
-                <select id="size">
-                    <option value="16">16 × 16</option>
-                    <option value="32" selected>32 × 32</option>
-                    <option value="64">64 × 64</option>
-                </select>
+                🔁 Loop
+                <input type="checkbox" id="loop" checked>
             </label>
 
-            <button id="clear">🗑️ Limpar</button>
-            <button id="download">📥 Baixar PNG</button>
+        </div>
 
-        </section>
+        <div id="timeline" class="timeline"></div>
 
-        <section class="editor">
-            <canvas id="canvas"></canvas>
-        </section>
-    </main>
+        <div id="frameInfo">
+            Frame 1 / 2
+        </div>
 
-    <script src="script.js"></script>
+    </section>
+
+</main>
+
+<script src="script.js"></script>
 
 </body>
 </html>

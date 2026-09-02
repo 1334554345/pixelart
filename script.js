@@ -10,8 +10,13 @@ let color = colorInput.value;
 let tool = "pencil";
 let drawing = false;
 
+// Guarda o último pixel desenhado
+let lastX = null;
+let lastY = null;
+
 // Histórico
 let history = [];
+
 
 // -------------------------
 // CRIAR CANVAS
@@ -81,10 +86,10 @@ document.getElementById("eyedropper").onclick = () => {
 
 
 // -------------------------
-// DESENHAR
+// PEGAR POSIÇÃO DO MOUSE
 // -------------------------
 
-function drawPixel(event) {
+function getMousePosition(event) {
 
     const rect = canvas.getBoundingClientRect();
 
@@ -99,12 +104,24 @@ function drawPixel(event) {
         (event.clientY - rect.top) * scaleY
     );
 
-    if (x < 0 || y < 0 ||
+    return { x, y };
+}
+
+
+// -------------------------
+// DESENHAR PIXEL
+// -------------------------
+
+function paintPixel(x, y) {
+
+    if (
+        x < 0 ||
+        y < 0 ||
         x >= gridSize ||
-        y >= gridSize) {
+        y >= gridSize
+    ) {
         return;
     }
-
 
     // Conta-gotas
     if (tool === "eyedropper") {
@@ -114,7 +131,9 @@ function drawPixel(event) {
         const hex =
             "#" +
             [pixel[0], pixel[1], pixel[2]]
-                .map(v => v.toString(16).padStart(2, "0"))
+                .map(v =>
+                    v.toString(16).padStart(2, "0")
+                )
                 .join("");
 
         colorInput.value = hex;
@@ -125,14 +144,10 @@ function drawPixel(event) {
         return;
     }
 
-
     // Borracha
     if (tool === "eraser") {
-
         ctx.fillStyle = "#ffffff";
-
     } else {
-
         ctx.fillStyle = color;
     }
 
@@ -141,32 +156,98 @@ function drawPixel(event) {
 
 
 // -------------------------
-// MOUSE
+// DESENHAR LINHA SEM BURACOS
+// -------------------------
+
+function drawLine(x0, y0, x1, y1) {
+
+    const dx = Math.abs(x1 - x0);
+    const dy = Math.abs(y1 - y0);
+
+    const sx = x0 < x1 ? 1 : -1;
+    const sy = y0 < y1 ? 1 : -1;
+
+    let err = dx - dy;
+
+    while (true) {
+
+        paintPixel(x0, y0);
+
+        if (x0 === x1 && y0 === y1) {
+            break;
+        }
+
+        const e2 = 2 * err;
+
+        if (e2 > -dy) {
+            err -= dy;
+            x0 += sx;
+        }
+
+        if (e2 < dx) {
+            err += dx;
+            y0 += sy;
+        }
+    }
+}
+
+
+// -------------------------
+// MOUSE DOWN
 // -------------------------
 
 canvas.addEventListener("mousedown", event => {
 
     drawing = true;
 
-    drawPixel(event);
+    const { x, y } = getMousePosition(event);
+
+    lastX = x;
+    lastY = y;
+
+    paintPixel(x, y);
 });
 
+
+// -------------------------
+// MOUSE MOVE
+// -------------------------
 
 canvas.addEventListener("mousemove", event => {
 
     if (!drawing) return;
 
-    drawPixel(event);
+    const { x, y } = getMousePosition(event);
+
+    // Só desenha se realmente mudou de posição
+    if (x === lastX && y === lastY) {
+        return;
+    }
+
+    // Desenha todos os pixels entre a posição anterior
+    // e a posição atual
+    drawLine(lastX, lastY, x, y);
+
+    lastX = x;
+    lastY = y;
 });
 
+
+// -------------------------
+// MOUSE UP
+// -------------------------
 
 window.addEventListener("mouseup", () => {
 
     if (drawing) {
+
         drawing = false;
+
+        lastX = null;
+        lastY = null;
+
         saveHistory();
     }
-
 });
 
 
@@ -217,5 +298,4 @@ document.getElementById("download").onclick = () => {
     link.href = canvas.toDataURL("image/png");
 
     link.click();
-
 };

@@ -75,3 +75,89 @@ canvas {
 
     cursor: crosshair;
 }
+
+/* =========================
+   ANIMAÇÃO
+   ========================= */
+
+.animation {
+    background: #11111b;
+    padding: 15px;
+}
+
+.animation-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.animation-controls input[type="number"] {
+    width: 55px;
+    padding: 5px;
+    border: none;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.timeline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+
+    max-width: 1100px;
+    margin: 15px auto 10px;
+    padding: 10px;
+
+    background: #313244;
+    border-radius: 8px;
+}
+
+.frame {
+    width: 72px;
+    padding: 5px;
+
+    background: #45475a;
+
+    border: 2px solid transparent;
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+.frame:hover {
+    background: #585b70;
+}
+
+.frame.active {
+    border-color: #cdd6f4;
+    background: #7f849c;
+}
+
+.frame canvas {
+    width: 56px;
+    height: 56px;
+
+    display: block;
+    margin: auto;
+
+    background: white;
+
+    border: none;
+
+    image-rendering: pixelated;
+
+    cursor: pointer;
+}
+
+.frame-number {
+    margin-top: 4px;
+    font-size: 12px;
+}
+
+#frameInfo {
+    margin-top: 8px;
+    color: #cdd6f4;
+}
