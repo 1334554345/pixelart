@@ -42,10 +42,17 @@ button {
     background: #585b70;
     color: white;
     cursor: pointer;
+    transition: background 0.2s;
 }
 
 button:hover {
     background: #7f849c;
+}
+
+button:disabled {
+    background: #45475a;
+    cursor: not-allowed;
+    opacity: 0.6;
 }
 
 label {
@@ -61,19 +68,41 @@ label {
     padding: 30px;
 }
 
-canvas {
+/* Container relativo para sobrepor os dois canvas */
+.canvas-container {
+    position: relative;
     width: 640px;
     height: 640px;
     max-width: 90vw;
     max-height: 90vw;
+}
 
-    background: white;
-
+canvas {
+    width: 100%;
+    height: 100%;
     image-rendering: pixelated;
+}
 
+#canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: white;
     border: 4px solid #cdd6f4;
-
     cursor: crosshair;
+    z-index: 1;
+}
+
+/* Camada Onion Skin por cima da tela de desenho */
+#onionCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: 4px solid transparent;
+    pointer-events: none; /* Deixa os cliques do mouse passarem direto para o canvas de baixo */
+    z-index: 2;
+    opacity: 0.35; /* Opacidade reduzida para ver o frame passado */
+    mix-blend-mode: multiply; /* Faz com que pixels brancos fiquem transparentes */
 }
 
 /* =========================
@@ -113,6 +142,7 @@ canvas {
 
     background: #313244;
     border-radius: 8px;
+    min-height: 90px;
 }
 
 .frame {
@@ -136,7 +166,7 @@ canvas {
     background: #7f849c;
 }
 
-.frame canvas {
+.frame img {
     width: 56px;
     height: 56px;
 

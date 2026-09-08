@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pixel Art Editor</title>
     <link rel="stylesheet" href="style.css">
+    <!-- Biblioteca para exportar GIF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gifshot/0.3.2/gifshot.min.js"></script>
 </head>
 
 <body>
@@ -35,13 +37,17 @@
             </select>
         </label>
 
-        <button id="clear">🗑️ Limpar</button>
+        <button id="clear">🗑️ Limpar Canvas</button>
         <button id="download">📥 Baixar PNG</button>
 
     </section>
 
     <section class="editor">
-        <canvas id="canvas"></canvas>
+        <!-- Container agrupando o canvas principal e a camada de Onion Skin -->
+        <div class="canvas-container">
+            <canvas id="canvas"></canvas>
+            <canvas id="onionCanvas"></canvas>
+        </div>
     </section>
 
     <!-- ANIMAÇÃO -->
@@ -75,12 +81,20 @@
                 <input type="checkbox" id="loop" checked>
             </label>
 
+            <!-- OPÇÃO ONION SKIN -->
+            <label>
+                🧅 Onion Skin
+                <input type="checkbox" id="onionSkin">
+            </label>
+
+            <button id="downloadGif">💾 Baixar GIF</button>
+
         </div>
 
         <div id="timeline" class="timeline"></div>
 
         <div id="frameInfo">
-            Frame 1 / 2
+            Frame 1 / 1
         </div>
 
     </section>
