@@ -4,10 +4,15 @@ const ctx = canvas.getContext("2d");
 const onionCanvas = document.getElementById("onionCanvas");
 const onionCtx = onionCanvas.getContext("2d");
 
+const gridOverlay = document.getElementById("gridOverlay");
+const toggleGridCheckbox = document.getElementById("toggleGrid");
+
 const colorInput = document.getElementById("color");
 const sizeSelect = document.getElementById("size");
+const brushSizeSelect = document.getElementById("brushSize");
 
 let gridSize = Number(sizeSelect.value);
+let brushSize = Number(brushSizeSelect.value);
 let color = colorInput.value;
 
 let tool = "pencil";
@@ -57,10 +62,26 @@ function createCanvas() {
     currentFrameIndex = 0;
     renderTimeline();
     updateOnionSkin();
+    updateGrid();
     saveHistory();
 }
 
 createCanvas();
+
+// -------------------------
+// ATUALIZAR GRADE
+// -------------------------
+
+function updateGrid() {
+    if (toggleGridCheckbox.checked) {
+        gridOverlay.style.display = "block";
+        gridOverlay.style.backgroundSize = `${100 / gridSize}% ${100 / gridSize}%`;
+    } else {
+        gridOverlay.style.display = "none";
+    }
+}
+
+toggleGridCheckbox.addEventListener("change", updateGrid);
 
 // -------------------------
 // HISTÓRICO
@@ -82,16 +103,16 @@ function saveHistory() {
 }
 
 // -------------------------
-// COR
+// CONFIGURAÇÕES DE FERRAMENTA
 // -------------------------
 
 colorInput.addEventListener("input", () => {
     color = colorInput.value;
 });
 
-// -------------------------
-// FERRAMENTAS
-// -------------------------
+brushSizeSelect.addEventListener("change", () => {
+    brushSize = Number(brushSizeSelect.value);
+});
 
 document.getElementById("pencil").onclick = () => { tool = "pencil"; };
 document.getElementById("eraser").onclick = () => { tool = "eraser"; };
@@ -114,7 +135,7 @@ function getMousePosition(event) {
 }
 
 // -------------------------
-// DESENHAR PIXEL
+// DESENHAR PIXEL COM SUPORTE A TAMANHOS
 // -------------------------
 
 function paintPixel(x, y) {
@@ -133,7 +154,21 @@ function paintPixel(x, y) {
     }
 
     ctx.fillStyle = (tool === "eraser") ? "#ffffff" : color;
-    ctx.fillRect(x, y, 1, 1);
+
+    // Calcula o deslocamento para centralizar a área do pincel
+    const offset = Math.floor(brushSize / 2);
+    const startX = x - offset;
+    const startY = y - offset;
+
+    for (let bx = 0; bx < brushSize; bx++) {
+        for (let by = 0; by < brushSize; by++) {
+            const px = startX + bx;
+            const py = startY + by;
+            if (px >= 0 && py >= 0 && px < gridSize && py < gridSize) {
+                ctx.fillRect(px, py, 1, 1);
+            }
+        }
+    }
 }
 
 // -------------------------
@@ -219,7 +254,6 @@ function loadFrameToCanvas(index) {
     img.src = frames[currentFrameIndex];
 }
 
-// Atualiza a visualização do quadro anterior com opacidade
 function updateOnionSkin() {
     onionCtx.clearRect(0, 0, onionCanvas.width, onionCanvas.height);
 
@@ -322,7 +356,7 @@ document.getElementById("play").onclick = () => {
     if (isPlaying || frames.length < 2) return;
 
     isPlaying = true;
-    updateOnionSkin(); // Desativa o Onion Skin durante o play
+    updateOnionSkin();
     const fps = parseInt(fpsInput.value) || 12;
     const interval = 1000 / fps;
 

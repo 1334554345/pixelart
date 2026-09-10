@@ -15,89 +15,107 @@
     <h1>🎨 Pixel Art Editor</h1>
 </header>
 
-<main>
+<main class="workspace">
 
-    <section class="toolbar">
-
-        <button id="pencil">✏️ Lápis</button>
-        <button id="eraser">🧽 Borracha</button>
-        <button id="eyedropper">💧 Conta-gotas</button>
-
-        <label>
-            🎨 Cor:
-            <input type="color" id="color" value="#000000">
-        </label>
-
-        <label>
-            📐 Tamanho:
-            <select id="size">
-                <option value="16">16 × 16</option>
-                <option value="32" selected>32 × 32</option>
-                <option value="64">64 × 64</option>
-            </select>
-        </label>
-
-        <button id="clear">🗑️ Limpar Canvas</button>
-        <button id="download">📥 Baixar PNG</button>
-
-    </section>
-
-    <section class="editor">
-        <!-- Container agrupando o canvas principal e a camada de Onion Skin -->
+    <!-- ÁREA DO CANVAS E TIMELINE -->
+    <section class="editor-area">
         <div class="canvas-container">
             <canvas id="canvas"></canvas>
             <canvas id="onionCanvas"></canvas>
-        </div>
-    </section>
-
-    <!-- ANIMAÇÃO -->
-    <section class="animation">
-
-        <div class="animation-controls">
-
-            <button id="addFrame">➕ Adicionar Frame</button>
-            <button id="duplicateFrame">📋 Duplicar</button>
-            <button id="deleteFrame">❌ Excluir</button>
-
-            <button id="previousFrame">◀️</button>
-            <button id="nextFrame">▶️</button>
-
-            <button id="play">▶️ Reproduzir</button>
-            <button id="stop">⏹️ Parar</button>
-
-            <label>
-                FPS:
-                <input
-                    type="number"
-                    id="fps"
-                    min="1"
-                    max="60"
-                    value="12"
-                >
-            </label>
-
-            <label>
-                🔁 Loop
-                <input type="checkbox" id="loop" checked>
-            </label>
-
-            <!-- OPÇÃO ONION SKIN -->
-            <label>
-                🧅 Onion Skin
-                <input type="checkbox" id="onionSkin">
-            </label>
-
-            <button id="downloadGif">💾 Baixar GIF</button>
-
+            <!-- CAMADA DA GRADE -->
+            <div id="gridOverlay"></div>
         </div>
 
         <div id="timeline" class="timeline"></div>
+    </section>
 
-        <div id="frameInfo">
-            Frame 1 / 1
+    <!-- PAINEL LATERAL DIREITO -->
+    <aside class="sidebar">
+
+        <div class="panel-section">
+            <h3>🛠️ Ferramentas</h3>
+            <div class="button-group">
+                <button id="pencil">✏️ Lápis</button>
+                <button id="eraser">🧽 Borracha</button>
+                <button id="eyedropper">💧 Conta-gotas</button>
+            </div>
+
+            <label>
+                🖌️ Tamanho Pincel:
+                <select id="brushSize">
+                    <option value="1" selected>1 px</option>
+                    <option value="2">2 px</option>
+                    <option value="3">3 px</option>
+                    <option value="4">4 px</option>
+                </select>
+            </label>
+
+            <label>
+                🎨 Cor:
+                <input type="color" id="color" value="#000000">
+            </label>
+
+            <label>
+                📐 Tela:
+                <select id="size">
+                    <option value="16">16 × 16</option>
+                    <option value="32" selected>32 × 32</option>
+                    <option value="64">64 × 64</option>
+                </select>
+            </label>
+
+            <!-- NOVO: TOGGLE DA GRADE -->
+            <label>
+                🏁 Exibir Grade
+                <input type="checkbox" id="toggleGrid" checked>
+            </label>
         </div>
 
-    </section>
+        <div class="panel-section">
+            <h3>🎬 Controle de Animação</h3>
+            <div class="button-group">
+                <button id="addFrame">➕ Frame</button>
+                <button id="duplicateFrame">📋 Duplicar</button>
+                <button id="deleteFrame">❌ Excluir</button>
+            </div>
+
+            <div class="button-group">
+                <button id="previousFrame">◀️</button>
+                <button id="nextFrame">▶️</button>
+                <button id="play">▶️ Play</button>
+                <button id="stop">⏹️ Parar</button>
+            </div>
+
+            <div class="options-group">
+                <label>
+                    FPS:
+                    <input type="number" id="fps" min="1" max="60" value="12">
+                </label>
+
+                <label>
+                    🔁 Loop
+                    <input type="checkbox" id="loop" checked>
+                </label>
+
+                <label>
+                    🧅 Onion Skin
+                    <input type="checkbox" id="onionSkin">
+                </label>
+            </div>
+
+            <div id="frameInfo">Frame 1 / 1</div>
+        </div>
+
+        <div class="panel-section">
+            <h3>📁 Ações</h3>
+            <div class="button-group">
+                <button id="clear">🗑️ Limpar Canvas</button>
+                <button id="download">📥 Baixar PNG</button>
+                <button id="downloadGif">💾 Baixar GIF</button>
+            </div>
+        </div>
+
+    </aside>
 
 </main>
 
